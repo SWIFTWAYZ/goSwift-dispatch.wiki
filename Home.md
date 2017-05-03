@@ -156,3 +156,15 @@ sadd busy_taxi -> timestamp vehicle_id	- Busy flag
 			 3: trip-004]
 add set to associate vehicle with rider when
 the trip starts
+
+## Modeling trip data
+
+trip:001 - > 
+  {trip_id, 
+  depart_gps, 
+  arrival_gps, 
+  start_time, 
+  end_time, 
+  request_time, 
+  no_of_riders
+}
