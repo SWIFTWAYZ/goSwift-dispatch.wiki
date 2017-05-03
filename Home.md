@@ -100,29 +100,32 @@ trip:0002 -> timestamp,vehicle_id,quad_key
 trip:0003 -> vehicle_id, start_time, end_time
 
 
-## ----------------Design 2----------------------------
+## ----------------Design 2-----------------------
+driver:0002 - > driver_id, driver_url,
 
+--------------------------------------------------
 vehicle:0001 (1 vehicle, 1 key)    - Vehicle location logs
--------------------------------------------
-zadd vehicle:001 1493758483 2203795001640038161 
-zadd vehicle:001 1493758500 2203794989626726499
 
+	- zadd vehicle:001 1493758483 2203795001640038161 
+	- zadd vehicle:001 1493758500 2203794989626726499
+
+--------------------------------------------------
 cell:002 (each vehicle, each cell) - Vehicle cell logs
---------------------------------------------
-zadd cell:2203674533334876160 timestamp vehicle:001
-zadd cell:2203674533334876160 1493759113 vehicle:001
+
+	- zadd cell:2203674533334876160 timestamp vehicle:001
+	- zadd cell:2203674533334876160 1493759113 vehicle:001
 
 - check how to check SINTER cell:002 vehicle:001
 
+--------------------------------------------------
 trip:002 (1 vehicle, 1 trip at a time) - Trip logs 
---------------------------------------------
-zadd start_trip:002 1493759113 vehicle:001
+	- zadd start_trip:002 1493759113 vehicle:001
+	- zadd end_trip:002 1493759413 vehicle:001
 
-zadd end_trip:002 1493759413 vehicle:001
-
+---------------------------------------------------
 sadd busy_taxi -> timestamp vehicle_id	- Busy flag
----------------------------------------------
 
+---------------------------------------------------
 /hash/trip:003 -> vehicle : 003
 				start_time: 1493759113
 				start_cellid: 2203795001640038161
@@ -142,7 +145,6 @@ sadd busy_taxi -> timestamp vehicle_id	- Busy flag
 				end_cellid: 
 
 ----------------------------------------------
-
 /hash/multi-trip:005 -> [trip:002,trip:003,trip:004];
 /hash/multi_trip:006 -> [1: trip-002,
 			 2: trip-003,
