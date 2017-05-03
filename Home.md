@@ -56,9 +56,11 @@ ZADD loc:222030303 1493587553 04455
 ---SADD free_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161 (remove this set, no need)
 
 ---- List of busy vehicles --------------------------
+
 	- SADD busy_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161
 
 -----------------------------------------------
+
 	- SADD cell:2203795020390208331 04455 
 	- SADD cell:2203795020390208331 2203795001640038161
 
@@ -76,6 +78,7 @@ HMSET trip:00233 vehicle:04455 gps:2203795001640038161 timestamp: 1493376367
 SADD vehicle:04455 00233
 
 ------------------ trip 00233 in vehicle 04455--------------
+
 	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038161
 	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038162
 	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038163
