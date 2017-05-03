@@ -1,8 +1,36 @@
+## Data to store in Redis
+
+store following data
+
+-valid cells - set
+-vehicle data (vehicle_id,regNum,type,color,make,photo_url,driver_id,driver name) - hash
+-vehicle locations (by vehicle_id) - key (vehicle_id), unique (cell_id), timestamp,vehicle_id -sortedset
+-vehicle locations (by cell_id)
+-cells with vehicles
+-busy vehicles
+-trips
+-passengers
+
+### - Redis Actions
+
+- when driver sign-in to GoSwift update the following:-
+	- vehicle location logs
+	- vehicle cell logs
+	- vehicle is assumed to be free? (this is default assumption, so do nothing)
+
+- when driver starts a trip, update the following:-
+	- vehicle location logs
+	- vehicle trip logs
+	- add vehicle to busy log
+
+- when driver ends a trip, update the following:-
+	- vehicle location logs
+	- vehicle trip logs
+	- remove vehicle from busy log
 
 HMSET vehicle_id:04455 cell:2203795020390208331 gps:2203795001640038161 timestmap: 1493376367
 HMSET vehicle_id:04455 cell:2203795020390208331 gps:2203795001640038162 timestmap: 1493376368
 HMSET vehicle_id:04455 cell:2203795020390208332 gps:2203795001640037155 timestmap: 1493376367
-
 
 ---List of vehicles inside cell and their latest gps location ------
 
@@ -39,10 +67,7 @@ SADD cell:2203795001640038162 ts 04455
 SADD cell:2203795001640038163 ts 04455
 SADD cell:2203795001640038164 ts 04455
 
-
-
 SADD trip:vehicle_id:trip_id 1493376367 2203795001640038161 (trip:vehicle_id:trip_id-> timestamp, leaf_id)
-
 
 HMSET trip:00233 vehicle:04455 gps:2203795001640038161 timestamp: 1493376367
 
@@ -67,18 +92,6 @@ we delete it from busy set.
 
 - whats the possibility of two vehicles having same quad_key? if this is high
 then we store location in hashmap instead of set (Set requires unique elements)
-
-store following data
-
--valid cells - set
--vehicle data (vehicle_id,regNum,type,color,make,photo_url,driver_id,driver name) - hash
--vehicle locations (by vehicle_id) - key (vehicle_id), unique (cell_id), timestamp,vehicle_id -sortedset
--vehicle locations (by cell_id)
--cells with vehicles
--busy vehicles
--trips
--passengers
-
 
 vehicle:04455  -> set [array][timestamp, quad_key]
 cell:222010203 -> hashmap (timestamp, quad_key,vehicle_id)
@@ -130,28 +143,9 @@ sadd busy_taxi -> timestamp vehicle_id	- Busy flag
 ----------------------------------------------
 
 /hash/multi-trip:005 -> [trip:002,trip:003,trip:004];
-/hash/multi_trip:006 -> [
-							1: trip-002,
-							2: trip-003,
-							3: trip-004
-						]
+/hash/multi_trip:006 -> [1: trip-002,
+			 2: trip-003,
+			 3: trip-004]
 add set to associate vehicle with rider when
 the trip starts
 
-
-- Redis Actions
-
-- when driver sign-in to GoSwift update the following:-
-	- vehicle location logs
-	- vehicle cell logs
-	- vehicle is assumed to be free? (this is default assumption, so do nothing)
-
-- when driver starts a trip, update the following:-
-	- vehicle location logs
-	- vehicle trip logs
-	- add vehicle to busy log
-
-- when driver ends a trip, update the following:-
-	- vehicle location logs
-	- vehicle trip logs
-	- remove vehicle from busy log
