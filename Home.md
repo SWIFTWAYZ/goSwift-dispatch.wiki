@@ -2,16 +2,14 @@
 
 store following data
 
--valid cells - set
--vehicle data 
-  (vehicle_id,regNum,type,color,make,photo_url,driver_id,driver name) - hash
--vehicle locations (by vehicle_id) - 
-  key (vehicle_id), unique (cell_id), timestamp,vehicle_id -sortedset
--vehicle locations (by cell_id)
--cells with vehicles
--busy vehicles
--trips
--passengers
+- valid cells - set
+- vehicle data (vehicle_id,regNum,type,color,make,photo_url,driver_id,driver name) - hash
+- vehicle locations (by vehicle_id) - key (vehicle_id), unique (cell_id), timestamp,vehicle_id -sortedset
+- vehicle locations (by cell_id)
+- cells with vehicles
+- busy vehicles
+- trips
+- passengers
 
 ### - Redis Actions
 
