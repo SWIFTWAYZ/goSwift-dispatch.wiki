@@ -56,17 +56,17 @@ ZADD loc:222030303 1493587553 04455
 ---SADD free_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161 (remove this set, no need)
 
 ---- List of busy vehicles --------------------------
-SADD busy_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161
+	- SADD busy_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161
 
 -----------------------------------------------
-SADD cell:2203795020390208331 04455 
-SADD cell:2203795020390208331 2203795001640038161
+	- SADD cell:2203795020390208331 04455 
+	- SADD cell:2203795020390208331 2203795001640038161
 
 ------list of vehicle_ids within a cell------
-SADD cell:2203795001640038161 ts 04455
-SADD cell:2203795001640038162 ts 04455
-SADD cell:2203795001640038163 ts 04455
-SADD cell:2203795001640038164 ts 04455
+	- SADD cell:2203795001640038161 ts 04455
+	- SADD cell:2203795001640038162 ts 04455
+	- SADD cell:2203795001640038163 ts 04455
+	- SADD cell:2203795001640038164 ts 04455
 
 SADD trip:vehicle_id:trip_id 1493376367 2203795001640038161 (trip:vehicle_id:trip_id-> timestamp, leaf_id)
 
@@ -75,11 +75,11 @@ HMSET trip:00233 vehicle:04455 gps:2203795001640038161 timestamp: 1493376367
 SADD vehicle:04455 00233
 
 ------------------ trip 00233 in vehicle 04455--------------
-SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038161
-SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038162
-SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038163
-SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038164
-SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038168
+	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038161
+	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038162
+	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038163
+	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038164
+	- SADD trip:<id-00233>:<vehicle-04455> ts 2203795001640038168
 
 
 Notes:-
@@ -115,10 +115,11 @@ cell:002 (each vehicle, each cell) - Vehicle cell logs
 	- zadd cell:2203674533334876160 timestamp vehicle:001
 	- zadd cell:2203674533334876160 1493759113 vehicle:001
 
-- check how to check SINTER cell:002 vehicle:001
+check how to check SINTER cell:002 vehicle:001
 
 --------------------------------------------------
 trip:002 (1 vehicle, 1 trip at a time) - Trip logs 
+
 	- zadd start_trip:002 1493759113 vehicle:001
 	- zadd end_trip:002 1493759413 vehicle:001
 
