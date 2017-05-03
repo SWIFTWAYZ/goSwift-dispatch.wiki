@@ -28,7 +28,7 @@ store following data
 	- vehicle trip logs
 	- remove vehicle from busy log
 
-### - COMMANDS
+### - Most used commands
 
 > ZRANGE loc:222030303:04455 0 -1
 > ZRANGE loc:222030303:04455 0 -1 WITHSCORES
@@ -50,8 +50,8 @@ ZADD cell:222030305 ts 04449
 ZADD cell:222030305 ts 04446
 ZADD loc:222030303 1493587553 04455
 
-----------------Design 1----------------------------
----- List of free vehicles --------------------------
+## ----------------Design 1----------------------------
+---- List of free vehicles -------------------
 
 ---SADD free_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161 (remove this set, no need)
 
@@ -100,7 +100,7 @@ trip:0002 -> timestamp,vehicle_id,quad_key
 trip:0003 -> vehicle_id, start_time, end_time
 
 
-----------------Design 2----------------------------
+## ----------------Design 2----------------------------
 
 vehicle:0001 (1 vehicle, 1 key)    - Vehicle location logs
 -------------------------------------------
