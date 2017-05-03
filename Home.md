@@ -28,6 +28,13 @@ store following data
 	- vehicle trip logs
 	- remove vehicle from busy log
 
+### - COMMANDS
+
+> ZRANGE loc:222030303:04455 0 -1
+> ZRANGE loc:222030303:04455 0 -1 WITHSCORES
+> ZRANGEBYSCORE loc:222030303:04455 1493586776 1493587553
+> ZREVRANGEBYSCORE loc:222030303:04455 1493586776 1493587553
+
 HMSET vehicle_id:04455 cell:2203795020390208331 gps:2203795001640038161 timestmap: 1493376367
 HMSET vehicle_id:04455 cell:2203795020390208331 gps:2203795001640038162 timestmap: 1493376368
 HMSET vehicle_id:04455 cell:2203795020390208332 gps:2203795001640037155 timestmap: 1493376367
@@ -43,13 +50,7 @@ ZADD cell:222030305 ts 04449
 ZADD cell:222030305 ts 04446
 ZADD loc:222030303 1493587553 04455
 
-- COMMANDS
-
-> ZRANGE loc:222030303:04455 0 -1
-> ZRANGE loc:222030303:04455 0 -1 WITHSCORES
-> ZRANGEBYSCORE loc:222030303:04455 1493586776 1493587553
-> ZREVRANGEBYSCORE loc:222030303:04455 1493586776 1493587553
-
+----------------Design 1----------------------------
 ---- List of free vehicles --------------------------
 
 ---SADD free_taxis:<cell-222030303>:<vehicle-04455> ts 2203795001640038161 (remove this set, no need)
@@ -99,7 +100,7 @@ trip:0002 -> timestamp,vehicle_id,quad_key
 trip:0003 -> vehicle_id, start_time, end_time
 
 
-----------------Another way----------------------------
+----------------Design 2----------------------------
 
 vehicle:0001 (1 vehicle, 1 key)    - Vehicle location logs
 -------------------------------------------
@@ -148,4 +149,3 @@ sadd busy_taxi -> timestamp vehicle_id	- Busy flag
 			 3: trip-004]
 add set to associate vehicle with rider when
 the trip starts
-
